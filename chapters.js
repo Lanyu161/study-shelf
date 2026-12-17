@@ -4,6 +4,10 @@ let cur = 0;
 let q = "";
 
 const $ = (id) => document.getElementById(id);
+const SUBJECT = window.SUBJECT || "数分";
+const MW_KEY = "xibao_math_wrong_v1";
+function loadMW() { try { return JSON.parse(localStorage.getItem(MW_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function saveMW(o) { localStorage.setItem(MW_KEY, JSON.stringify(o)); }
 
 fetch((window.DATA_FILE || "chapters_data.json") + "?t=" + Date.now())
   .then((r) => r.json())
@@ -148,6 +152,38 @@ function render() {
           box.appendChild(eq);
           box.appendChild(btn);
           box.appendChild(a);
+
+          // 会了 / 不会 → 数学错题本
+          const si = c.sections.indexOf(s);
+          const mid = SUBJECT + "|" + c.id + "|" + si + "|" + i;
+          const markRow = document.createElement("div");
+          markRow.className = "ex-mark";
+          const okB = document.createElement("button");
+          okB.className = "ex-btn ok";
+          okB.textContent = "会了";
+          const badB = document.createElement("button");
+          badB.className = "ex-btn bad";
+          badB.textContent = "不会";
+          const refresh = () => {
+            const mw = loadMW();
+            okB.classList.toggle("chosen", !!mw[mid] && mw[mid].status === "ok");
+            badB.classList.toggle("chosen", !!mw[mid] && mw[mid].status === "bad");
+          };
+          okB.onclick = () => {
+            const mw = loadMW();
+            mw[mid] = Object.assign({}, mw[mid] || {}, { status: "ok", t: Date.now() });
+            saveMW(mw); refresh();
+          };
+          badB.onclick = () => {
+            const mw = loadMW();
+            mw[mid] = { status: "bad", subject: SUBJECT, cid: c.id, si: si, ei: i, q: e.q, a: e.a, title: c.title, stitle: s.title, t: Date.now() };
+            saveMW(mw); refresh();
+          };
+          refresh();
+          markRow.appendChild(okB);
+          markRow.appendChild(badB);
+          box.appendChild(markRow);
+
           det.appendChild(box);
         });
       }

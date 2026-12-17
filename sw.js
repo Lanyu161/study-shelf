@@ -1,9 +1,9 @@
 // 学习架 service worker v4：统一网络优先（在线时永远拿最新文件），断网才回落到缓存
-const CACHE = "xibao-v5";
+const CACHE = "xibao-v6";
 const FILES = [
   "./", "index.html", "chapters.html", "gaodai.html", "jiexi.html", "gaoshu.html", "en.html", "zhenti.html", "wrong.html",
-  "style.css", "app.js", "chapters.js", "en.js", "zhenti.js", "wrong.js",
-  "manifest.json", "icons/icon-192.png", "icons/icon-512.png",
+  "style.css", "app.js", "home.js", "chapters.js", "en.js", "zhenti.js", "wrong.js", "mathwrong.js",
+  "mathwrong.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png",
 ];
 
 self.addEventListener("install", (e) => {

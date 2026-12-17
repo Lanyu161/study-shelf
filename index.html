@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>汐宝的学习架</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1f4e79">
 </head>
@@ -23,7 +23,9 @@
     <p class="sub">宝宝专用的速查本 · 点开看大图</p>
     <input id="search" type="search" placeholder="搜一搜，比如：拉格朗日、n 阶导、cot" autocomplete="off">
     <div id="chips" class="chips"></div>
-  </header>
+    </header>
+
+  <section id="homeTop" class="home-top"></section>
 
   <main id="list" class="grid" aria-live="polite"></main>
   <p id="empty" class="empty" hidden>没找到，换个词试试。</p>
@@ -39,7 +41,8 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="home.js"></script>
+  <script src="app.js?v=2"></script>
   <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>
