@@ -5,7 +5,7 @@ let q = "";
 
 const $ = (id) => document.getElementById(id);
 
-fetch(window.DATA_FILE || "chapters_data.json")
+fetch((window.DATA_FILE || "chapters_data.json") + "?t=" + Date.now())
   .then((r) => r.json())
   .then((d) => {
     CHAPTERS = d.chapters;
