@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高等数学 · 同济八版上 · 学习架</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="jiexi.html" class="tab">解几</a>
+      <a href="gaoshu.html" class="tab on">高数</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+    </div>
+    <h1>高等数学</h1>
+    <p class="sub">同济大学 第八版 上册 · 第 1—7 章</p>
+    <input id="search" type="search" placeholder="搜知识点，比如：重要极限、洛必达、微分方程" autocomplete="off">
+    <div id="chs" class="chips"></div>
+  </header>
+
+  <main id="body" class="chapters"></main>
+
+  <script>window.DATA_FILE = "gaoshu_data.json";</script>
+  <script src="chapters.js?v=6"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
