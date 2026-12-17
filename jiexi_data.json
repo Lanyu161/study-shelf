@@ -52,7 +52,12 @@
               "a": "AB = DC（等模同向）。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-vector-add.png",
+              "caption": "向量加法：平行四边形法则"
+            }
+          ]
         },
         {
           "title": "§1.3 数量乘向量",
@@ -177,7 +182,12 @@
               "a": "|a+b|²=4+9−6=7，|a+b|=√7。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-dot-projection.png",
+              "caption": "数量积 = |a| × (b 在 a 上的射影)"
+            }
+          ]
         },
         {
           "title": "§1.8 两向量的向量积",
@@ -202,7 +212,12 @@
               "a": "a×b=(0,0,1)，单位向量 ±(0,0,1)。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-cross-area.png",
+              "caption": "向量积的模 = 平行四边形面积，方向垂直两向量"
+            }
+          ]
         },
         {
           "title": "§1.9 三向量的混合积",
@@ -227,7 +242,12 @@
               "a": "|det(AB,AC,AD)|/6 = |−2|/6 = 1/3。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-mixed-volume.png",
+              "caption": "混合积的绝对值 = 平行六面体的体积"
+            }
+          ]
         },
         {
           "title": "§1.10 三向量的双重向量积",
@@ -361,7 +381,12 @@
               "a": "x/3 + y/(−2) + z/6 = 1。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-plane-normal.png",
+              "caption": "平面的点法式：法向量 n 垂直平面"
+            }
+          ]
         },
         {
           "title": "§3.2 平面与点的相关位置",
@@ -386,7 +411,12 @@
               "a": "|5−1|/3 = 4/3。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-point-plane-distance.png",
+              "caption": "点到平面的距离 = 垂线段长"
+            }
+          ]
         },
         {
           "title": "§3.3 两平面的相关位置",
@@ -460,7 +490,12 @@
               "a": "s·n=0 且直线上一点不在平面内。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-line-plane-angle.png",
+              "caption": "直线与平面的夹角，用方向向量和法向量来算"
+            }
+          ]
         },
         {
           "title": "§3.6 空间直线与点的相关位置",
@@ -509,7 +544,12 @@
               "a": "cosθ=1/(1·√2)=√2/2 → 45°。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-skew-lines.png",
+              "caption": "异面直线与它们的公垂线"
+            }
+          ]
         },
         {
           "title": "§3.8 平面束",
@@ -563,7 +603,12 @@
               "a": "x²+y²=1。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-cylinder.png",
+              "caption": "柱面：一族平行的母线"
+            }
+          ]
         },
         {
           "title": "§4.2 锥面",
@@ -587,7 +632,12 @@
               "a": "每一项的次数相同（F(tx,ty,tz)=tⁿF(x,y,z)）。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-cone.png",
+              "caption": "锥面：过顶点的直线族"
+            }
+          ]
         },
         {
           "title": "§4.3 旋转曲面",
@@ -612,7 +662,12 @@
               "a": "把 z² 换成 x²+z²。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-revolution.png",
+              "caption": "旋转曲面：母线绕轴转一周（y²=z 绕 z 轴）"
+            }
+          ]
         },
         {
           "title": "§4.4 椭球面",
@@ -637,7 +692,12 @@
               "a": "1/4+1/9+1 > 1 → 在椭球面外。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-ellipsoid.png",
+              "caption": "椭球面（截痕法）"
+            }
+          ]
         },
         {
           "title": "§4.5 双曲面",
@@ -661,7 +721,12 @@
               "a": "椭圆（腰椭圆）。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-hyperboloids.png",
+              "caption": "单叶双曲面（左）与双叶双曲面（右）"
+            }
+          ]
         },
         {
           "title": "§4.6 抛物面",
@@ -685,7 +750,12 @@
               "a": "是（a=b=1 的椭圆抛物面）。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-paraboloids.png",
+              "caption": "椭圆抛物面（左）与双曲抛物面（右）"
+            }
+          ]
         },
         {
           "title": "§4.7 单叶双曲面与双曲抛物面的直母线",
@@ -710,7 +780,12 @@
               "a": "异面（不相交）。"
             }
           ],
-          "figures": []
+          "figures": [
+            {
+              "src": "fig/jx-rulings.png",
+              "caption": "单叶双曲面上的直母线（两族）"
+            }
+          ]
         }
       ]
     }
