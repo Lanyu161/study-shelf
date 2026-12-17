@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英语词汇 · 学习架</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="en.html" class="tab on">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+    </div>
+    <h1>四六级词汇</h1>
+    <p class="sub">四六级大纲全量 5278 词（四级核心 2734 · 六级 1253）· 智能重排 · 数据来自 CETVocabulary（CC BY-NC-SA 4.0）</p>
+  </header>
+
+  <main class="en-wrap">
+    <div id="stat" class="en-stat"></div>
+    <div id="cal" class="cal" title="最近 12 周的打卡（每一列是一周）"></div>
+    <div class="en-actions">
+      <button id="btnNew" class="en-btn primary">背新词</button>
+      <button id="btnRev" class="en-btn">复习</button>
+      <button id="btnList" class="en-btn">词表</button>
+      <label class="en-limit">词库
+        <select id="scopeSel">
+          <option value="beyond">四级核心 2734</option>
+          <option value="all">全量 5278</option>
+          <option value="c6">六级 1253</option>
+        </select>
+      </label>
+      <label class="en-limit">每天新词
+        <select id="dailySel">
+          <option>10</option><option>20</option><option selected>30</option><option>50</option>
+        </select>
+      </label>
+      <button id="btnExport" class="en-btn small">导出</button>
+      <label class="en-btn small">导入<input id="fileImport" type="file" accept="application/json" hidden></label>
+    </div>
+    <div id="panel"></div>
+    <p id="en-credit" class="en-credit">
+      词表来源：<a href="https://github.com/exam-data/CETVocabulary" target="_blank" rel="noreferrer">exam-data/CETVocabulary</a>（CC BY-NC-SA 4.0）。
+      进度只存在本机浏览器。
+    </p>
+  </main>
+
+  <script src="en.js"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>

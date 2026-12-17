@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>错题本 · 六级真题</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+      <a href="wrong.html" class="tab on">错题本</a>
+    </div>
+    <h1>六级错题本</h1>
+    <p class="sub">在「检查答案」时答错的题会自动收进来；重做对了就自动移走。</p>
+  </header>
+  <main id="wrongList" class="chapters"></main>
+  <script src="wrong.js"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>

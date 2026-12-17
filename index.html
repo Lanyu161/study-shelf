@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汐宝的学习架</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab on">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+    </div>
+    <h1>学习架</h1>
+    <p class="sub">宝宝专用的速查本 · 点开看大图</p>
+    <input id="search" type="search" placeholder="搜一搜，比如：拉格朗日、n 阶导、cot" autocomplete="off">
+    <div id="chips" class="chips"></div>
+  </header>
+
+  <main id="list" class="grid" aria-live="polite"></main>
+  <p id="empty" class="empty" hidden>没找到，换个词试试。</p>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <button id="close" class="close" aria-label="关闭">×</button>
+      <img id="big" alt="">
+      <h2 id="mtitle"></h2>
+      <p id="mdesc"></p>
+      <div id="mpoints" class="points"></div>
+      <div id="mex" class="ex"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>

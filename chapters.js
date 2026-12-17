@@ -1,0 +1,124 @@
+// 数分上册章节页：章 → 节 → 知识点 + 习题（看答案）
+let CHAPTERS = [];
+let cur = 0;
+let q = "";
+
+const $ = (id) => document.getElementById(id);
+
+fetch(window.DATA_FILE || "chapters_data.json")
+  .then((r) => r.json())
+  .then((d) => {
+    CHAPTERS = d.chapters;
+    renderChips();
+    render();
+  });
+
+function renderChips() {
+  const box = $("chs");
+  box.innerHTML = "";
+  CHAPTERS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (i === cur ? " on" : "");
+    b.textContent = c.title.split(" ")[0];
+    b.onclick = () => {
+      cur = i;
+      renderChips();
+      render();
+    };
+    box.appendChild(b);
+  });
+}
+
+function hit(s, text) {
+  if (!text.trim()) return true;
+  return s.title.includes(text) || s.points.some((p) => p.includes(text)) ||
+    s.exercises.some((e) => (e.q + e.a).includes(text));
+}
+
+function render() {
+  const body = $("body");
+  body.innerHTML = "";
+  const c = CHAPTERS[cur];
+  if (!c) return;
+
+  const h = document.createElement("h2");
+  h.className = "ch-title";
+  h.textContent = c.title;
+  body.appendChild(h);
+
+  const q2 = q.trim();
+  c.sections.filter((s) => hit(s, q2)).forEach((s) => {
+    const det = document.createElement("details");
+    det.className = "sec-box";
+    if (q2) det.open = true;
+
+    const sum = document.createElement("summary");
+    sum.textContent = s.title + (s.points.length ? "（" + s.points.length + " 个知识点 · " + s.exercises.length + " 题）" : " · 待补");
+    det.appendChild(sum);
+
+    if (!s.points.length) {
+      const p = document.createElement("p");
+      p.className = "tbd";
+      p.textContent = "这一节的内容还没补上。";
+      det.appendChild(p);
+    } else {
+      const ul = document.createElement("ul");
+      ul.className = "pt-list";
+      s.points.forEach((p) => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+
+      (s.figures || []).forEach((f) => {
+        const fig = document.createElement("figure");
+        fig.className = "fig";
+        const im = document.createElement("img");
+        im.src = f.src;
+        im.alt = f.caption;
+        im.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        cap.textContent = f.caption;
+        fig.appendChild(im);
+        fig.appendChild(cap);
+        det.appendChild(fig);
+      });
+
+      if (s.exercises.length) {
+        const eh = document.createElement("h4");
+        eh.className = "sec ex-h";
+        eh.textContent = "练习";
+        det.appendChild(eh);
+        s.exercises.forEach((e, i) => {
+          const box = document.createElement("div");
+          box.className = "ex-item";
+          const eq = document.createElement("p");
+          eq.className = "ex-q";
+          eq.textContent = (i + 1) + ". " + e.q;
+          const btn = document.createElement("button");
+          btn.className = "ex-btn";
+          btn.textContent = "看答案";
+          const a = document.createElement("p");
+          a.className = "ex-a";
+          a.textContent = e.a;
+          a.hidden = true;
+          btn.onclick = () => {
+            a.hidden = !a.hidden;
+            btn.textContent = a.hidden ? "看答案" : "收起";
+          };
+          box.appendChild(eq);
+          box.appendChild(btn);
+          box.appendChild(a);
+          det.appendChild(box);
+        });
+      }
+    }
+    body.appendChild(det);
+  });
+}
+
+$("search").addEventListener("input", (e) => {
+  q = e.target.value;
+  render();
+});

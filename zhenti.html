@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六级阅读真题 · 学习架</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab on">六级真题</a>
+    </div>
+    <h1>六级 · 阅读真题</h1>
+    <p class="sub">2023—2025 共 18 套 · 数据来自 Drhm1224/cet6-all-in-one（MIT）</p>
+    <div class="zt-bar">
+      <select id="paperSel" aria-label="选择试卷"></select>
+      <a class="en-btn small" href="wrong.html">错题本</a>
+    </div>
+    <div id="secChips" class="chips"></div>
+  </header>
+
+  <main id="zt" class="chapters"></main>
+
+  <script src="zhenti.js"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
