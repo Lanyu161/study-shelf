@@ -109,6 +109,12 @@ function render() {
           const eq = document.createElement("p");
           eq.className = "ex-q";
           eq.textContent = (i + 1) + ". " + e.q;
+          if (e.lv) {
+            const tag = document.createElement("span");
+            tag.className = "ex-lv";
+            tag.textContent = e.lv;
+            eq.prepend(tag);
+          }
           const btn = document.createElement("button");
           btn.className = "ex-btn";
           btn.textContent = "看答案";
