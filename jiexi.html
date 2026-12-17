@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>解析几何 · 章节 · 学习架</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="jiexi.html" class="tab on">解几</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+    </div>
+    <h1>解析几何</h1>
+    <p class="sub">吕林根、许子道 第五版 · 第 1—4 章（§1.1—§4.7）</p>
+    <input id="search" type="search" placeholder="搜知识点，比如：数量积、平面束、直母线" autocomplete="off">
+    <div id="chs" class="chips"></div>
+  </header>
+
+  <main id="body" class="chapters"></main>
+
+  <script>window.DATA_FILE = "jiexi_data.json";</script>
+  <script src="chapters.js"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>

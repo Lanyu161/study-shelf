@@ -1,7 +1,7 @@
 // 学习架 service worker v2：只缓存小的页面壳；网页导航走网络优先，避免网络慢时被缓存卡住
-const CACHE = "xibao-v2";
+const CACHE = "xibao-v3";
 const FILES = [
-  "./", "index.html", "chapters.html", "gaodai.html", "en.html", "zhenti.html", "wrong.html",
+  "./", "index.html", "chapters.html", "gaodai.html", "jiexi.html", "en.html", "zhenti.html", "wrong.html",
   "style.css", "app.js", "chapters.js", "en.js", "zhenti.js", "wrong.js",
   "manifest.json", "icons/icon-192.png", "icons/icon-512.png",
 ];
