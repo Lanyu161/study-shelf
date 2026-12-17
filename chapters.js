@@ -71,6 +71,19 @@ function render() {
       });
       det.appendChild(ul);
 
+      if (s.lecture && s.lecture.length) {
+        const lh = document.createElement("h4");
+        lh.className = "sec lec-h";
+        lh.textContent = "讲解";
+        det.appendChild(lh);
+        s.lecture.forEach((t) => {
+          const p = document.createElement("p");
+          p.className = "lec-p";
+          p.textContent = t;
+          det.appendChild(p);
+        });
+      }
+
       (s.figures || []).forEach((f) => {
         const fig = document.createElement("figure");
         fig.className = "fig";
