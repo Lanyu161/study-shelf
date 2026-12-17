@@ -84,6 +84,25 @@ function render() {
         });
       }
 
+      (s.tables || []).forEach((t) => {
+        const th = document.createElement("h4");
+        th.className = "sec lec-h";
+        th.textContent = t.title;
+        det.appendChild(th);
+        const table = document.createElement("table");
+        table.className = "fml-table";
+        const trh = document.createElement("tr");
+        t.head.forEach((h) => { const thc = document.createElement("th"); thc.textContent = h; trh.appendChild(thc); });
+        table.appendChild(trh);
+        t.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          row.forEach((c) => { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); });
+          table.appendChild(tr);
+        });
+        det.appendChild(table);
+        if (t.note) { const p = document.createElement("p"); p.className = "tbl-note"; p.textContent = t.note; det.appendChild(p); }
+      });
+
       (s.figures || []).forEach((f) => {
         const fig = document.createElement("figure");
         fig.className = "fig";
