@@ -256,6 +256,35 @@ body {
 .ex-btn.chosen { background: #eef7f0; }
 .ex-btn.bad.chosen { background: #fdeeee; }
 
+/* 全站小设置条 */
+.ui-bar { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 6px; }
+.ui-bar button { font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--soft); border-radius: 999px; padding: 1px 8px; cursor: pointer; }
+
+/* 每节掌握进度 */
+.sec-mastery { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--soft); margin: 6px 0 2px; }
+.sec-mastery .bar { flex: 1; height: 6px; background: #e3e9f1; border-radius: 999px; overflow: hidden; max-width: 160px; }
+.sec-mastery .bar i { display: block; height: 100%; background: #2e8b57; border-radius: 999px; }
+.sec-mastery .bad-n { color: #c0392b; }
+
+/* 夜间模式 */
+html.dark { --ink: #dbe4ef; --soft: #93a3b8; --line: #2b3a4c; --acc: #7fb0d8; --bg: #111a24; }
+html.dark body { background: #111a24; color: #dbe4ef; }
+html.dark .top { background: rgba(17, 26, 36, .94); }
+html.dark .card, html.dark .sec-box, html.dark .chip, html.dark #search, html.dark .modal-box, html.dark .wc,
+html.dark .zt-passage, html.dark .zt-q, html.dark .en-btn, html.dark .zt-bank, html.dark .ex-item,
+html.dark .cd-item, html.dark .task-go, html.dark .fig img, html.dark .wc-ex, html.dark .en-search,
+html.dark .en-pron, html.dark .zt-blank, html.dark .ui-bar button, html.dark .en-pron.small { background: #18222f; color: #dbe4ef; border-color: #2b3a4c; }
+html.dark .en-btn.primary { background: #2f6a9e; border-color: #2f6a9e; color: #fff; }
+html.dark .chip.on { background: #2f6a9e; border-color: #2f6a9e; color: #fff; }
+html.dark .ex-a { background: #1c3327; color: #bfe3c8; }
+html.dark .zt-q.right { background: #17301f; border-color: #2e8b57; }
+html.dark .zt-q.wrong { background: #331d1d; border-color: #c0392b; }
+html.dark .zt-blank.right { background: #17301f; }
+html.dark .zt-blank.wrong { background: #331d1d; }
+html.dark .fml-table th { background: #1a2a3a; }
+html.dark .en-btn.ok { color: #7fd1a0; border-color: #2e8b57; }
+html.dark .en-btn.bad { color: #f08578; border-color: #c0392b; }
+
 /* 英语词汇 */
 .en-wrap { max-width: 860px; margin: 0 auto; padding: 12px 14px 40px; }
 .en-stat { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--soft); }

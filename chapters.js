@@ -36,6 +36,7 @@ function renderChips() {
 function hit(s, text) {
   if (!text.trim()) return true;
   return s.title.includes(text) || s.points.some((p) => p.includes(text)) ||
+    (s.lecture || []).some((p) => p.includes(text)) ||
     s.exercises.some((e) => (e.q + e.a).includes(text));
 }
 
@@ -59,6 +60,24 @@ function render() {
     const sum = document.createElement("summary");
     sum.textContent = s.title + (s.points.length ? "（" + s.points.length + " 个知识点 · " + s.exercises.length + " 题）" : " · 待补");
     det.appendChild(sum);
+
+    if (s.points.length) {
+      const si = c.sections.indexOf(s);
+      const mw = loadMW();
+      let okN = 0, badN = 0;
+      s.exercises.forEach((e, i) => {
+        const m = mw[SUBJECT + "|" + c.id + "|" + si + "|" + i];
+        if (m && m.status === "ok") okN++;
+        else if (m && m.status === "bad") badN++;
+      });
+      const tot = s.exercises.length;
+      if (tot) {
+        const mk = document.createElement("div");
+        mk.className = "sec-mastery";
+        mk.innerHTML = "掌握 " + okN + "/" + tot + ' <div class="bar"><i style="width:' + Math.round(okN / tot * 100) + '%"></i></div>' + (badN ? ' <span class="bad-n">不会 ' + badN + "</span>" : "");
+        det.appendChild(mk);
+      }
+    }
 
     if (!s.points.length) {
       const p = document.createElement("p");
