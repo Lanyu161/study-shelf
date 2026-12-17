@@ -1,5 +1,5 @@
-// 学习架 service worker v2：只缓存小的页面壳；网页导航走网络优先，避免网络慢时被缓存卡住
-const CACHE = "xibao-v3";
+// 学习架 service worker v4：统一网络优先（在线时永远拿最新文件），断网才回落到缓存
+const CACHE = "xibao-v4";
 const FILES = [
   "./", "index.html", "chapters.html", "gaodai.html", "jiexi.html", "en.html", "zhenti.html", "wrong.html",
   "style.css", "app.js", "chapters.js", "en.js", "zhenti.js", "wrong.js",
@@ -21,25 +21,14 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return; // 外站（如有道发音）不拦
-  if (e.request.mode === "navigate") {
-    // 页面：先走网络，网不好才用缓存
-    e.respondWith(
-      fetch(e.request).then((resp) => {
-        const copy = resp.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return resp;
-      }).catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
-    );
-    return;
-  }
+  if (url.origin !== self.location.origin) return; // 外站（有道发音等）不拦
   e.respondWith(
-    caches.match(e.request).then((hit) =>
-      hit || fetch(e.request).then((resp) => {
+    fetch(e.request).then((resp) => {
+      if (resp && resp.ok) {
         const copy = resp.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return resp;
-      })
-    )
+      }
+      return resp;
+    }).catch(() => caches.match(e.request).then((r) => r || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error())))
   );
 });
