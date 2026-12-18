@@ -4,6 +4,12 @@ let cur = 0;
 let q = "";
 
 const $ = (id) => document.getElementById(id);
+const ALIAS = { "拉格朗日": "Lagrange", "柯西": "Cauchy", "罗尔": "Rolle", "泰勒": "Taylor", "洛必达": "L'Hospital", "莱布尼茨": "Leibniz", "费马": "Fermat", "欧拉": "Euler", "麦克劳林": "Maclaurin", "佩亚诺": "Peano", "达布": "Darboux", "牛顿": "Newton", "魏尔斯特拉斯": "Weierstrass", "布尔查诺": "Bolzano" };
+function hitAny(s, qq) {
+  if (hit(s, qq)) return true;
+  for (const k in ALIAS) { if (qq.includes(k) && hit(s, ALIAS[k])) return true; }
+  return false;
+}
 const SUBJECT = window.SUBJECT || "数分";
 const MW_KEY = "xibao_math_wrong_v1";
 function loadMW() { try { return JSON.parse(localStorage.getItem(MW_KEY) || "{}") || {}; } catch (e) { return {}; } }
@@ -13,6 +19,8 @@ fetch((window.DATA_FILE || "chapters_data.json") + "?t=" + Date.now())
   .then((r) => r.json())
   .then((d) => {
     CHAPTERS = d.chapters;
+    const uq = new URLSearchParams(location.search).get("q");
+    if (uq) { q = uq; $("search").value = uq; }
     renderChips();
     render();
   });
@@ -48,7 +56,7 @@ function render() {
   if (q2) {
     list = [];
     CHAPTERS.forEach((cc, ci) => {
-      cc.sections.forEach((ss) => { if (hit(ss, q2)) list.push({ c: cc, s: ss, ci: ci }); });
+      cc.sections.forEach((ss) => { if (hitAny(ss, q2)) list.push({ c: cc, s: ss, ci: ci }); });
     });
     if (!list.length) { body.innerHTML = "<p class='tbd'>没找到，换个词试试。</p>"; return; }
   } else {
