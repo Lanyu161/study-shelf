@@ -117,6 +117,25 @@ function render() {
       });
       det.appendChild(ul);
 
+      (s.code || []).forEach((cd) => {
+        const wrap = document.createElement("div");
+        wrap.className = "code-wrap";
+        const pre = document.createElement("pre");
+        pre.className = "code-block";
+        pre.textContent = cd;
+        const btn = document.createElement("button");
+        btn.className = "code-copy";
+        btn.textContent = "复制";
+        btn.onclick = () => {
+          const done = () => { btn.textContent = "已复制"; setTimeout(() => { btn.textContent = "复制"; }, 1200); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cd).then(done, () => fallbackCopy(cd, done));
+          } else { fallbackCopy(cd, done); }
+        };
+        wrap.appendChild(pre);
+        wrap.appendChild(btn);
+        det.appendChild(wrap);
+      });
       if (s.lecture && s.lecture.length) {
         const lh = document.createElement("h4");
         lh.className = "sec lec-h";
@@ -282,3 +301,14 @@ $("search").addEventListener("input", (e) => {
   q = e.target.value;
   render();
 });
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}

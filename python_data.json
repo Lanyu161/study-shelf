@@ -64,12 +64,12 @@
             }
           ],
           "exercises": [],
-          "figures": []
+          "figures": [],
+          "code": []
         },
         {
           "title": "第 1 课 变量和算式",
           "points": [
-            "a,b,c,d=3,7,2,5\nprint(a*d-b*c)\n→ 1",
             "`=` 是「起名字」：把右边的数交给左边的名字。",
             "`print(...)` 把括号里的东西显示出来。",
             "a*d−b*c 算的是行列式 ▏a b；c d▏ 的值（3·5−7·2=1）。"
@@ -85,12 +85,14 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "a,b,c,d=3,7,2,5\nprint(a*d-b*c)\n→ 1"
+          ]
         },
         {
           "title": "第 2 课 循环",
           "points": [
-            "s=0\nfor i in range(1,101):\n    s=s+i\nprint(s)\n→ 5050",
             "range(1,101) = 1 到 100，**不含尾巴**，所以写 101 才有 100。",
             "range(1,101,2) = 1,3,5,…,99（第三个数字是步长）。",
             "s=s+i 缩进四格，是循环体；循环结束后 print(s) 不缩进。",
@@ -112,12 +114,14 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "s=0\nfor i in range(1,101):\n    s=s+i\nprint(s)\n→ 5050"
+          ]
         },
         {
           "title": "第 3 课 函数",
           "points": [
-            "def sum_to(n):\n    s = 0\n    for i in range(1, n+1):\n        s = s + i\n    return s\n\nprint(sum_to(100))",
             "def 名字(参数): 定义函数，函数体缩进四格。",
             "return 把结果交出来；没有 return，函数返回 None。",
             "调用：sum_to(100)。",
@@ -134,12 +138,14 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "def sum_to(n):\n    s = 0\n    for i in range(1, n+1):\n        s = s + i\n    return s\n\nprint(sum_to(100))"
+          ]
         },
         {
           "title": "第 4 课 条件判断",
           "points": [
-            "n = 7\nif n % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")",
             "`%` 是取余：7%2 得 1，8%2 得 0。",
             "`==` 判断「相等」，`=` 是赋值。这两个别混。",
             "if / else 行末都要有冒号，下面各缩进四格。"
@@ -155,15 +161,16 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "n = 7\nif n % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")"
+          ]
         },
         {
           "title": "第 5 课 列表",
           "points": [
-            "a = [1, 2, 3, 5, 8]\nprint(a[0])     # 1\nprint(len(a))   # 5\nprint(a[-1])    # 8",
             "编号从 0 开始：a[0] 是第一个。",
             "a[-1] 是倒数第一；len(a) 是里面有几个。",
-            "def total(lst):\n    s = 0\n    for i in lst:\n        s = s + i\n    return s",
             "total([1,2,3,5,8]) → 19。"
           ],
           "lecture": [
@@ -177,15 +184,17 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "a = [1, 2, 3, 5, 8]\nprint(a[0])     # 1\nprint(len(a))   # 5\nprint(a[-1])    # 8",
+            "def total(lst):\n    s = 0\n    for i in lst:\n        s = s + i\n    return s"
+          ]
         },
         {
           "title": "第 6 课 while 和二分法",
           "points": [
-            "i = 1\nwhile i <= 3:\n    print(i)\n    i = i + 1",
             "循环体里一定要有让条件变化的那一步，否则就是死循环，按 Ctrl+C 停。",
             "while 后面也带冒号，循环体缩进四格。",
-            "二分法：lo = 1.0；hi = 2.0\nwhile hi - lo > 1e-6:\n    mid = (lo + hi) / 2\n    if mid * mid > 2: hi = mid\n    else: lo = mid",
             "1e-6 就是 0.000001，区间小到这份上就停；每转一圈区间减半。"
           ],
           "lecture": [
@@ -204,15 +213,17 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "i = 1\nwhile i <= 3:\n    print(i)\n    i = i + 1",
+            "二分法：lo = 1.0；hi = 2.0\nwhile hi - lo > 1e-6:\n    mid = (lo + hi) / 2\n    if mid * mid > 2: hi = mid\n    else: lo = mid"
+          ]
         },
         {
           "title": "第 7 课 列表套列表 = 矩阵",
           "points": [
-            "m = [[1, 2, 3],\n     [4, 5, 6]]",
             "m[0] 是第一行 → [1, 2, 3]；m[1][2] 是第二行第三个 → 6（先取行，再取列）。",
             "len(m) 是几行；len(m[0]) 是几列。",
-            "for row in m:\n    for x in row:\n        print(x, end=\" \")\n    print()",
             "外层 row 是每一行（还是列表），内层才拿到数。"
           ],
           "lecture": [
@@ -226,14 +237,16 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "m = [[1, 2, 3],\n     [4, 5, 6]]",
+            "for row in m:\n    for x in row:\n        print(x, end=\" \")\n    print()"
+          ]
         },
         {
           "title": "第 8 课 高斯消元",
           "points": [
-            "2×2 先消元：a=[[2,1,5],[1,3,10]]\nk=a[1][0]/a[0][0]\nfor j in range(3):\n    a[1][j]=a[1][j]-k*a[0][j]",
             "回代：y=a[1][2]/a[1][1]；x=(a[0][2]-a[0][1]*y)/a[0][0]",
-            "一般 n 阶：\ndef solve(a):\n    n = len(a)\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            k = a[j][i] / a[i][i]\n            for c in range(i, n + 1):\n                a[j][c] = a[j][c] - k * a[i][c]\n    x = [0] * n\n    for i in range(n - 1, -1, -1):\n        s = a[i][n]\n        for j in range(i + 1, n):\n            s = s - a[i][j] * x[j]\n        x[i] = s / a[i][i]\n    return x",
             "三层循环：i 是主元行，j 是被消的行，c 是列（每一列都减 k×第 i 行的 c 列）。",
             "k = a[j][i]/a[i][i] 就是消元因子；回代从最后一行往上走。"
           ],
@@ -253,7 +266,11 @@
             }
           ],
           "figures": [],
-          "tables": []
+          "tables": [],
+          "code": [
+            "2×2 先消元：a=[[2,1,5],[1,3,10]]\nk=a[1][0]/a[0][0]\nfor j in range(3):\n    a[1][j]=a[1][j]-k*a[0][j]",
+            "一般 n 阶：\ndef solve(a):\n    n = len(a)\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            k = a[j][i] / a[i][i]\n            for c in range(i, n + 1):\n                a[j][c] = a[j][c] - k * a[i][c]\n    x = [0] * n\n    for i in range(n - 1, -1, -1):\n        s = a[i][n]\n        for j in range(i + 1, n):\n            s = s - a[i][j] * x[j]\n        x[i] = s / a[i][i]\n    return x"
+          ]
         }
       ]
     }
