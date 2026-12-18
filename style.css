@@ -435,3 +435,13 @@ html.dark .chip.on { color: #fff; }
 html.dark a { color: #8db8dd; }
 html.dark .sec-box summary { color: #dbe4ef; }
 html.dark .sub, html.dark .zt-meta { color: #93a3b8; }
+/* ---- 章末小结 ---- */
+.ch-summary { margin: 22px 0 40px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #f7f9fc; }
+.ch-summary h3 { margin: 4px 0 8px; font-size: 17px; color: var(--acc); }
+.ch-summary h4 { margin: 10px 0 4px; font-size: 14.5px; color: var(--acc); }
+.ch-summary ul { margin: 4px 0 8px; padding-left: 20px; }
+.ch-summary li { font-size: 14.5px; line-height: 1.8; margin: 4px 0; }
+html.dark .ch-summary { background: #18222f; }
+/* ---- 错题本 · 重做 ---- */
+.mw-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
+.mw-draft { min-height: 70px; margin-bottom: 6px; }

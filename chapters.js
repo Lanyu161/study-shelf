@@ -256,6 +256,26 @@ function render() {
     }
     body.appendChild(det);
   });
+
+  // 章末小结（只在单章浏览时显示，搜索时不显示）
+  if (!q2) {
+    const cc = CHAPTERS[cur];
+    if (cc && cc.summary && (cc.summary.must || cc.summary.errors)) {
+      const sd = document.createElement("div");
+      sd.className = "ch-summary";
+      let html = '<h3>本章小结</h3>';
+      if (cc.summary.must && cc.summary.must.length) {
+        html += '<h4>要背的定理 / 结论</h4><ul>' +
+          cc.summary.must.map((x) => '<li>' + fmtText(x) + '</li>').join('') + '</ul>';
+      }
+      if (cc.summary.errors && cc.summary.errors.length) {
+        html += '<h4>最容易错的点</h4><ul>' +
+          cc.summary.errors.map((x) => '<li>' + fmtText(x) + '</li>').join('') + '</ul>';
+      }
+      sd.innerHTML = html;
+      body.appendChild(sd);
+    }
+  }
 }
 
 $("search").addEventListener("input", (e) => {
