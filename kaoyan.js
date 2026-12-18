@@ -54,12 +54,39 @@
     tb.className = "ky-timer" + (left < 600 ? " low" : "");
   }
 
+  // ---- 错题进数学错题本（跟 chapters.js 共用 xibao_math_wrong_v1） ----
+  var MW_KEY = "xibao_math_wrong_v1";
+  function loadMW() { try { return JSON.parse(localStorage.getItem(MW_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function saveMW(o) { try { localStorage.setItem(MW_KEY, JSON.stringify(o)); } catch (e) {} }
+  function syncWrong(p, s) {
+    var mw = loadMW();
+    var gi = 0;
+    p.sections.forEach(function (sec, si) {
+      sec.questions.forEach(function (q) {
+        var key = "考研|" + p.id + "|" + q.id;
+        var bad = q.type === "fill" ? !isRight(q, s.answers[q.id]) : s.self[q.id] === false;
+        if (bad) {
+          mw[key] = {
+            status: "bad", subject: "考研", cid: p.year, si: si, ei: gi,
+            q: q.q, a: "参考答案：" + (q.answer || "") + "\n解析：" + q.sol,
+            title: p.title, stitle: sec.title, paper: p.id, qid: q.id, score: q.score, t: Date.now()
+          };
+        } else if (mw[key] && mw[key].status === "bad") {
+          mw[key] = Object.assign({}, mw[key], { status: "ok", t: Date.now() });
+        }
+        gi++;
+      });
+    });
+    saveMW(mw);
+  }
+
   function submit(p, s) {
     if (s.submitted) return;
     s.submitted = true;
     s.submittedAt = Date.now();
     s.timeUp = remaining(p, s) === 0;
     save();
+    syncWrong(p, s);
     render();
   }
 
@@ -211,11 +238,11 @@
           var b1 = document.createElement("button");
           b1.className = "ky-self-btn" + (s.self[q.id] === true ? " on" : "");
           b1.textContent = "这一题我对了（+" + q.score + " 分）";
-          b1.onclick = function () { s.self[q.id] = true; save(); render(); };
+          b1.onclick = function () { s.self[q.id] = true; save(); syncWrong(p, s); render(); };
           var b2 = document.createElement("button");
           b2.className = "ky-self-btn" + (s.self[q.id] === false ? " on" : "");
           b2.textContent = "没做对（0 分）";
-          b2.onclick = function () { s.self[q.id] = false; save(); render(); };
+          b2.onclick = function () { s.self[q.id] = false; save(); syncWrong(p, s); render(); };
           self.appendChild(b1);
           self.appendChild(b2);
           card.appendChild(self);
@@ -226,7 +253,8 @@
 
     var act = document.createElement("div");
     act.className = "ky-actions";
-    act.innerHTML = '<button class="ky-main-btn" id="kyRetryBtn">再做一次</button>';
+    act.innerHTML = '<a class="ky-main-btn" href="mathwrong.html" style="text-decoration:none">去错题本</a> ' +
+      '<button class="ky-main-btn" id="kyRetryBtn">再做一次</button>';
     box.appendChild(act);
     $("kyRetryBtn").onclick = function () {
       if (!confirm("清空这一套的作答，重新开始？")) return;

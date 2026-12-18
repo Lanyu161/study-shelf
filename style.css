@@ -423,3 +423,15 @@ html, body { overflow-x: hidden; }
 .ky-total { font-size: 17px; margin: 4px 0; }
 html.dark .ky-bar select, html.dark .ky-q, html.dark .ky-input, html.dark .ky-area, html.dark .ky-self-btn { background: #18222f; color: #dbe4ef; border-color: #2b3a4c; }
 html.dark .ky-ans { background: #1b2938; }
+
+/* 夜间模式细调 */
+html.dark { --bg: #0f1722; --acc: #8db8dd; }
+html.dark .top { border-bottom-color: #22303f; }
+html.dark input::placeholder { color: #6c7d92; }
+html.dark .tab { background: #18222f; color: #9fb2c8; border-color: #2b3a4c; }
+html.dark .tab.on { background: #2f6a9e; color: #fff; border-color: #2f6a9e; }
+html.dark .chip { color: #9fb2c8; }
+html.dark .chip.on { color: #fff; }
+html.dark a { color: #8db8dd; }
+html.dark .sec-box summary { color: #dbe4ef; }
+html.dark .sub, html.dark .zt-meta { color: #93a3b8; }
