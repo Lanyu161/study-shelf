@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>考研真题 · 学习架</title>
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="jiexi.html" class="tab">解几</a>
+      <a href="gaoshu.html" class="tab">高数</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+      <a href="kaoyan.html" class="tab on">考研真题</a>
+      <a href="mathwrong.html" class="tab">错题本</a>
+    </div>
+    <h1>考研真题 · 在线卷</h1>
+    <p class="sub">湘潭大学 数学分析 / 高等代数 · 2016—2026</p>
+    <div class="ky-bar">
+      <select id="paperSel" aria-label="选择试卷"></select>
+      <span id="timer" class="ky-timer"></span>
+    </div>
+  </header>
+
+  <main id="ky" class="chapters"></main>
+
+  <script src="mathfmt.js?v=2"></script>
+  <script src="kaoyan.js?v=1"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+  <script src="ui.js?v=1"></script>
+</body>
+</html>
