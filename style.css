@@ -445,3 +445,8 @@ html.dark .ch-summary { background: #18222f; }
 /* ---- 错题本 · 重做 ---- */
 .mw-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
 .mw-draft { min-height: 70px; margin-bottom: 6px; }
+
+/* ---- KaTeX 公式 ---- */
+.katex { font-size: 1.06em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.math-fallback { font-family: monospace; }

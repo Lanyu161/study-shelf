@@ -39,7 +39,7 @@
           }
         }
         if (j < s.length) {
-          var inner = fmt(s.slice(i + 1, j));
+          var inner = fmtPlain(s.slice(i + 1, j));
           var idx = groups.length;
           if (idx > 0xF8FF - 0xE000) { out += c; i++; continue; }
           groups.push({inner: inner, full: c + inner + close});
@@ -195,12 +195,37 @@
     return out;
   }
 
-  function fmt(s) {
+  function fmtPlain(s) {
     if (!s) return "";
     var groups = [];
     var t = protect(String(s), groups);
     return fmtFlat(t, groups);
   }
 
-  window.fmtText = fmt;
+  function renderMath(tex) {
+    try {
+      if (window.katex && window.katex.renderToString) {
+        return window.katex.renderToString(tex, {throwOnError: false, strict: "ignore"});
+      }
+    } catch (e) {}
+    return '<span class="math-fallback">' + esc(tex) + "</span>";
+  }
+
+  // 含 $...$ 的文本：数学段交给 KaTeX，其余仍走原来的 Unicode 分数排版
+  window.fmtText = function (s) {
+    if (!s) return "";
+    s = String(s);
+    if (s.indexOf("$") < 0) return fmtPlain(s);
+    var out = "", i = 0;
+    while (i < s.length) {
+      var j = s.indexOf("$", i);
+      if (j < 0) { out += fmtPlain(s.slice(i)); break; }
+      var k = s.indexOf("$", j + 1);
+      if (k < 0) { out += fmtPlain(s.slice(i)); break; }
+      out += fmtPlain(s.slice(i, j));
+      out += renderMath(s.slice(j + 1, k));
+      i = k + 1;
+    }
+    return out;
+  };
 })();
