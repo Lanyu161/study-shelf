@@ -1,0 +1,261 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "起步",
+      "sections": [
+        {
+          "title": "第 0 课 规矩与进出",
+          "points": [
+            "命令行 `C:\\...>` 和 Python 的 `>>>` 不是一回事——看到 `>>>` 才是在 Python 里。",
+            "代码里的标点必须是英文的：, : ( )。中文的逗号、冒号、括号，Python 一律不认。",
+            "缩进就是语法：行首多一个或少一个空格，程序就不跑。",
+            "进 Python：在命令行敲 python；出来：exit()",
+            "跑文件：cd C:\\Users\\mzs20\\code 然后 python first.py"
+          ],
+          "lecture": [
+            "讲法：每行代码都要说清它在干嘛；循环要把 j 取值逐个列出来；拿具体数字把结果演一遍。"
+          ],
+          "tables": [
+            {
+              "title": "报错对照表（都是我们真踩过的）",
+              "head": [
+                "报错",
+                "意思",
+                "怎么改"
+              ],
+              "rows": [
+                [
+                  "invalid character '，' (U+FF0C)",
+                  "用了中文逗号",
+                  "换英文 ,"
+                ],
+                [
+                  "invalid character '：' (U+FF1A)",
+                  "用了中文冒号",
+                  "换英文 :"
+                ],
+                [
+                  "expected ':'",
+                  "for/def 这行末尾少了冒号",
+                  "补上 :"
+                ],
+                [
+                  "expected an indented block",
+                  "冒号后面没有缩进的那一行",
+                  "下一行缩进四格"
+                ],
+                [
+                  "unindent does not match any outer indentation level",
+                  "缩进对不齐",
+                  "对齐缩进"
+                ],
+                [
+                  "'def' 不是内部或外部命令",
+                  "在命令行里敲了 Python 代码",
+                  "先敲 python"
+                ],
+                [
+                  "SyntaxError: invalid syntax",
+                  "多半是括号/引号/标点不对",
+                  "逐个查标点"
+                ]
+              ]
+            }
+          ],
+          "exercises": [],
+          "figures": []
+        },
+        {
+          "title": "第 1 课 变量和算式",
+          "points": [
+            "a,b,c,d=3,7,2,5\nprint(a*d-b*c)\n→ 1",
+            "`=` 是「起名字」：把右边的数交给左边的名字。",
+            "`print(...)` 把括号里的东西显示出来。",
+            "a*d−b*c 算的是行列式 ▏a b；c d▏ 的值（3·5−7·2=1）。"
+          ],
+          "lecture": [
+            "跑文件比一行行敲省事：代码写进 first.py，然后 cd 到那个目录跑 python first.py。"
+          ],
+          "exercises": [
+            {
+              "q": "a=3,b=7,c=2,d=5 时，a*d−b*c 等于几？",
+              "a": "3*5−7*2=15−14=1。",
+              "lv": "基础"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 2 课 循环",
+          "points": [
+            "s=0\nfor i in range(1,101):\n    s=s+i\nprint(s)\n→ 5050",
+            "range(1,101) = 1 到 100，**不含尾巴**，所以写 101 才有 100。",
+            "range(1,101,2) = 1,3,5,…,99（第三个数字是步长）。",
+            "s=s+i 缩进四格，是循环体；循环结束后 print(s) 不缩进。",
+            "奇数版 2500（50 个奇数，50²）。"
+          ],
+          "lecture": [
+            "一句话记住：sum(range(1,101)) 一行就够，但自己写一遍才知道它在干嘛。"
+          ],
+          "exercises": [
+            {
+              "q": "1+2+…+100 用 for 写，结果是多少？",
+              "a": "5050。",
+              "lv": "基础"
+            },
+            {
+              "q": "1+3+5+…+99 等于多少？",
+              "a": "2500（50 个奇数之和 = 50²）。",
+              "lv": "基础"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 3 课 函数",
+          "points": [
+            "def sum_to(n):\n    s = 0\n    for i in range(1, n+1):\n        s = s + i\n    return s\n\nprint(sum_to(100))",
+            "def 名字(参数): 定义函数，函数体缩进四格。",
+            "return 把结果交出来；没有 return，函数返回 None。",
+            "调用：sum_to(100)。",
+            "缩进有两层：函数体 4 格，循环体 8 格。"
+          ],
+          "lecture": [
+            "自己写一遍 sum_to，再和 sum(range(1,101)) 对比。"
+          ],
+          "exercises": [
+            {
+              "q": "写一个函数 total(a)，返回列表 a 里所有数的和。total([1,2,3,5,8]) = ?",
+              "a": "19。",
+              "lv": "基础"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 4 课 条件判断",
+          "points": [
+            "n = 7\nif n % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")",
+            "`%` 是取余：7%2 得 1，8%2 得 0。",
+            "`==` 判断「相等」，`=` 是赋值。这两个别混。",
+            "if / else 行末都要有冒号，下面各缩进四格。"
+          ],
+          "lecture": [
+            "作业：is_even(n)，是偶数 return True，否则 return False。"
+          ],
+          "exercises": [
+            {
+              "q": "is_even(8) 和 is_even(7) 分别返回什么？",
+              "a": "True、False。",
+              "lv": "基础"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 5 课 列表",
+          "points": [
+            "a = [1, 2, 3, 5, 8]\nprint(a[0])     # 1\nprint(len(a))   # 5\nprint(a[-1])    # 8",
+            "编号从 0 开始：a[0] 是第一个。",
+            "a[-1] 是倒数第一；len(a) 是里面有几个。",
+            "def total(lst):\n    s = 0\n    for i in lst:\n        s = s + i\n    return s",
+            "total([1,2,3,5,8]) → 19。"
+          ],
+          "lecture": [
+            "用 for i in a 遍历列表，i 依次是列表里的每一个数。"
+          ],
+          "exercises": [
+            {
+              "q": "a=[1,2,3,5,8]，a[0]、a[-1]、len(a) 各是多少？",
+              "a": "1、8、5。",
+              "lv": "基础"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 6 课 while 和二分法",
+          "points": [
+            "i = 1\nwhile i <= 3:\n    print(i)\n    i = i + 1",
+            "循环体里一定要有让条件变化的那一步，否则就是死循环，按 Ctrl+C 停。",
+            "while 后面也带冒号，循环体缩进四格。",
+            "二分法：lo = 1.0；hi = 2.0\nwhile hi - lo > 1e-6:\n    mid = (lo + hi) / 2\n    if mid * mid > 2: hi = mid\n    else: lo = mid",
+            "1e-6 就是 0.000001，区间小到这份上就停；每转一圈区间减半。"
+          ],
+          "lecture": [
+            "作业 my_sqrt(n) 把写死的 2 换成 n；hi 不能写死 2.0，要用 max(1.0, n)。"
+          ],
+          "exercises": [
+            {
+              "q": "二分法求 √2，循环条件 hi−lo>1e-6，最后输出多少？",
+              "a": "约 1.414213…（误差最多 1e-6）。",
+              "lv": "中档"
+            },
+            {
+              "q": "my_sqrt(3) 是多少？",
+              "a": "≈1.732051134109497。",
+              "lv": "中档"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 7 课 列表套列表 = 矩阵",
+          "points": [
+            "m = [[1, 2, 3],\n     [4, 5, 6]]",
+            "m[0] 是第一行 → [1, 2, 3]；m[1][2] 是第二行第三个 → 6（先取行，再取列）。",
+            "len(m) 是几行；len(m[0]) 是几列。",
+            "for row in m:\n    for x in row:\n        print(x, end=\" \")\n    print()",
+            "外层 row 是每一行（还是列表），内层才拿到数。"
+          ],
+          "lecture": [
+            "这就是后面高斯消元要用的遍历方式：按行扫，按列改。"
+          ],
+          "exercises": [
+            {
+              "q": "写 row_sum(m)，返回每行的和。row_sum([[1,2,3],[4,5,6]]) = ?",
+              "a": "[6, 15]。",
+              "lv": "中档"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        },
+        {
+          "title": "第 8 课 高斯消元",
+          "points": [
+            "2×2 先消元：a=[[2,1,5],[1,3,10]]\nk=a[1][0]/a[0][0]\nfor j in range(3):\n    a[1][j]=a[1][j]-k*a[0][j]",
+            "回代：y=a[1][2]/a[1][1]；x=(a[0][2]-a[0][1]*y)/a[0][0]",
+            "一般 n 阶：\ndef solve(a):\n    n = len(a)\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            k = a[j][i] / a[i][i]\n            for c in range(i, n + 1):\n                a[j][c] = a[j][c] - k * a[i][c]\n    x = [0] * n\n    for i in range(n - 1, -1, -1):\n        s = a[i][n]\n        for j in range(i + 1, n):\n            s = s - a[i][j] * x[j]\n        x[i] = s / a[i][i]\n    return x",
+            "三层循环：i 是主元行，j 是被消的行，c 是列（每一列都减 k×第 i 行的 c 列）。",
+            "k = a[j][i]/a[i][i] 就是消元因子；回代从最后一行往上走。"
+          ],
+          "lecture": [
+            "拿 2×2 的数据走一遍：n=2 时 i 只取 0、j 只取 1、c 取 0,1,2——和最初手写的那三行一模一样，只是套了循环的壳。"
+          ],
+          "exercises": [
+            {
+              "q": "solve([[2,1,5],[1,3,10]]) 返回什么？",
+              "a": "[1.0, 3.0]。",
+              "lv": "中档"
+            },
+            {
+              "q": "solve([[1,2,3,14],[2,1,1,7],[3,1,2,11]]) 返回什么？",
+              "a": "[1.0, 2.0, 3.0]。",
+              "lv": "中档"
+            }
+          ],
+          "figures": [],
+          "tables": []
+        }
+      ]
+    }
+  ]
+}

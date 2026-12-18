@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python 笔记 · 学习架</title>
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f4e79">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs">
+      <a href="index.html" class="tab">图卡</a>
+      <a href="chapters.html" class="tab">数分</a>
+      <a href="gaodai.html" class="tab">高代</a>
+      <a href="jiexi.html" class="tab">解几</a>
+      <a href="gaoshu.html" class="tab">高数</a>
+      <a href="python.html" class="tab on">Python</a>
+      <a href="en.html" class="tab">英语</a>
+      <a href="zhenti.html" class="tab">六级真题</a>
+    </div>
+    <h1>Python 笔记</h1>
+    <p class="sub">第 0—8 课 · 从变量到高斯消元</p>
+    <input id="search" type="search" placeholder="搜一搜，比如：range、return、高斯消元" autocomplete="off">
+    <div id="chs" class="chips"></div>
+  </header>
+
+  <main id="body" class="chapters"></main>
+
+  <script>window.DATA_FILE = "python_data.json"; window.SUBJECT = "Python";</script>
+  <script src="mathfmt.js?v=3"></script>
+  <script src="chapters.js?v=13"></script>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+  <script src="ui.js?v=1"></script>
+</body>
+</html>
