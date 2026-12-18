@@ -43,16 +43,31 @@ function hit(s, text) {
 function render() {
   const body = $("body");
   body.innerHTML = "";
-  const c = CHAPTERS[cur];
-  if (!c) return;
+    const q2 = q.trim();
+  let list;
+  if (q2) {
+    list = [];
+    CHAPTERS.forEach((cc, ci) => {
+      cc.sections.forEach((ss) => { if (hit(ss, q2)) list.push({ c: cc, s: ss, ci: ci }); });
+    });
+    if (!list.length) { body.innerHTML = "<p class='tbd'>没找到，换个词试试。</p>"; return; }
+  } else {
+    const cc = CHAPTERS[cur];
+    if (!cc) return;
+    list = cc.sections.map((ss) => ({ c: cc, s: ss, ci: cur }));
+  }
 
-  const h = document.createElement("h2");
-  h.className = "ch-title";
-  h.textContent = c.title;
-  body.appendChild(h);
-
-  const q2 = q.trim();
-  c.sections.filter((s) => hit(s, q2)).forEach((s) => {
+  let lastCh = -1;
+  list.forEach((it) => {
+    const c = it.c;
+    const s = it.s;
+    if (it.ci !== lastCh) {
+      lastCh = it.ci;
+      const h = document.createElement("h2");
+      h.className = "ch-title";
+      h.textContent = c.title;
+      body.appendChild(h);
+    }
     const det = document.createElement("details");
     det.className = "sec-box";
     if (q2) det.open = true;
