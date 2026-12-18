@@ -107,6 +107,24 @@ function render() {
         });
       }
 
+      if (s.proofs && s.proofs.length) {
+        const ph = document.createElement("h4");
+        ph.className = "sec lec-h";
+        ph.textContent = "推导（课本）";
+        det.appendChild(ph);
+        s.proofs.forEach((pr) => {
+          const d = document.createElement("div");
+          d.className = "proof";
+          const h = document.createElement("p");
+          h.className = "proof-name";
+          h.innerHTML = fmtText(pr.name);
+          const b = document.createElement("p");
+          b.className = "proof-body";
+          b.innerHTML = fmtText(pr.text);
+          d.appendChild(h); d.appendChild(b);
+          det.appendChild(d);
+        });
+      }
       (s.tables || []).forEach((t) => {
         const th = document.createElement("h4");
         th.className = "sec lec-h";
