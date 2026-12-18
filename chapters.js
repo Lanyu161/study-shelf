@@ -169,6 +169,12 @@ function render() {
           const eq = document.createElement("p");
           eq.className = "ex-q";
           eq.innerHTML = fmtText((i + 1) + ". " + e.q);
+          if (e.classic) {
+            const ct = document.createElement("span");
+            ct.className = "ex-lv classic";
+            ct.textContent = "经典例题";
+            eq.prepend(ct);
+          }
           if (e.lv) {
             const tag = document.createElement("span");
             tag.className = "ex-lv";
