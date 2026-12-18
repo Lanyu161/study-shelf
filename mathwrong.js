@@ -35,7 +35,7 @@ function render() {
 
     const q = document.createElement("p");
     q.className = "zt-qtext";
-    q.textContent = it.q;
+    q.innerHTML = window.fmtText ? window.fmtText(it.q) : it.q;
     card.appendChild(q);
 
     const det = document.createElement("details");
@@ -44,7 +44,7 @@ function render() {
     det.appendChild(sm);
     const ans = document.createElement("p");
     ans.className = "ex-a";
-    ans.textContent = it.a;
+    ans.innerHTML = window.fmtText ? window.fmtText(it.a) : it.a;
     det.appendChild(ans);
     card.appendChild(det);
 

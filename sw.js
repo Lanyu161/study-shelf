@@ -1,5 +1,5 @@
 // 学习架 service worker v4：统一网络优先（在线时永远拿最新文件），断网才回落到缓存
-const CACHE = "xibao-v8";
+const CACHE = "xibao-v9";
 const FILES = [
   "./", "index.html", "chapters.html", "gaodai.html", "jiexi.html", "gaoshu.html", "en.html", "zhenti.html", "wrong.html",
   "style.css", "app.js", "home.js", "ui.js", "mathfmt.js", "chapters.js", "en.js", "zhenti.js", "wrong.js", "mathwrong.js",
