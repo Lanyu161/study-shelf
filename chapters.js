@@ -89,7 +89,7 @@ function render() {
       ul.className = "pt-list";
       s.points.forEach((p) => {
         const li = document.createElement("li");
-        li.textContent = p;
+        li.innerHTML = fmtText(p);
         ul.appendChild(li);
       });
       det.appendChild(ul);
@@ -102,7 +102,7 @@ function render() {
         s.lecture.forEach((t) => {
           const p = document.createElement("p");
           p.className = "lec-p";
-          p.textContent = t;
+          p.innerHTML = fmtText(t);
           det.appendChild(p);
         });
       }
@@ -115,11 +115,11 @@ function render() {
         const table = document.createElement("table");
         table.className = "fml-table";
         const trh = document.createElement("tr");
-        t.head.forEach((h) => { const thc = document.createElement("th"); thc.textContent = h; trh.appendChild(thc); });
+        t.head.forEach((h) => { const thc = document.createElement("th"); thc.innerHTML = fmtText(h); trh.appendChild(thc); });
         table.appendChild(trh);
         t.rows.forEach((row) => {
           const tr = document.createElement("tr");
-          row.forEach((c) => { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); });
+          row.forEach((c) => { const td = document.createElement("td"); td.innerHTML = fmtText(c); tr.appendChild(td); });
           table.appendChild(tr);
         });
         det.appendChild(table);
@@ -150,7 +150,7 @@ function render() {
           box.className = "ex-item";
           const eq = document.createElement("p");
           eq.className = "ex-q";
-          eq.textContent = (i + 1) + ". " + e.q;
+          eq.innerHTML = fmtText((i + 1) + ". " + e.q);
           if (e.lv) {
             const tag = document.createElement("span");
             tag.className = "ex-lv";
@@ -162,7 +162,7 @@ function render() {
           btn.textContent = "看答案";
           const a = document.createElement("p");
           a.className = "ex-a";
-          a.textContent = e.a;
+          a.innerHTML = fmtText(e.a);
           a.hidden = true;
           btn.onclick = () => {
             a.hidden = !a.hidden;

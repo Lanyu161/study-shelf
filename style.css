@@ -285,6 +285,11 @@ html.dark .fml-table th { background: #1a2a3a; }
 html.dark .en-btn.ok { color: #7fd1a0; border-color: #2e8b57; }
 html.dark .en-btn.bad { color: #f08578; border-color: #c0392b; }
 
+/* 上下分数 */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; font-size: .88em; margin: 0 .18em; }
+.fr .fn { border-bottom: 1px solid currentColor; padding: 0 .18em; }
+.fr .fd { padding: 0 .18em; }
+
 /* 英语词汇 */
 .en-wrap { max-width: 860px; margin: 0 auto; padding: 12px 14px 40px; }
 .en-stat { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--soft); }
