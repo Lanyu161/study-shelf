@@ -112,7 +112,7 @@ function render() {
       ul.className = "pt-list";
       s.points.forEach((p) => {
         const li = document.createElement("li");
-        li.innerHTML = fmtText(p);
+        li.innerHTML = fmtText(p).replace(/`([^`]+)`/g, "<code>$1</code>");
         ul.appendChild(li);
       });
       det.appendChild(ul);

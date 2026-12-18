@@ -455,3 +455,5 @@ html.dark .ch-summary { background: #18222f; }
 .code-wrap { position: relative; margin: 8px 0; }
 .code-block { background: #0f1722; color: #e6edf5; border-radius: 10px; padding: 10px 12px; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.55; overflow-x: auto; white-space: pre; word-break: normal; overflow-wrap: normal; margin: 0; }
 .code-copy { position: absolute; top: 6px; right: 6px; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3a4a5c; background: #1b2a3b; color: #cfe1f2; cursor: pointer; }
+code { font-family: Consolas, "Courier New", monospace; background: #eef2f7; padding: 0 4px; border-radius: 4px; font-size: .92em; }
+html.dark code { background: #1c2a3a; }
